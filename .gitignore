@@ -1,0 +1,23 @@
+# Local and private files (never published)
+HANDOFF.md
+handoff/
+focus_lib.backup-*.py
+Tunnel Vision - Focus Enhancer.bat
+RELEASE-LOG.md
+RELEASE-REPORT.md
+PLAN-*.md
+BACKLOG.md
+NAME-CHECK.md
+SIGNPATH-APPLICATION.md
+config.json
+state.json
+
+# Build output
+__pycache__/
+.venv*/
+build/
+dist/
+*.spec.bak
+*.zip
+*.log
+*.log.1

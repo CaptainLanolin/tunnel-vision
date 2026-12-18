@@ -1,0 +1,270 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tunnel Vision</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="space">
+
+<svg class="defs" width="0" height="0" aria-hidden="true">
+  <defs>
+    <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="var(--a1)"/><stop offset="1" stop-color="var(--a2)"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+</svg>
+
+<!-- Animated backgrounds: each theme shows its own layer, all tinted by the accent colors -->
+<div class="bg" aria-hidden="true">
+  <div class="layer space">
+    <div class="nebula n1"></div><div class="nebula n2"></div><div class="nebula n3"></div>
+    <canvas id="stars"></canvas>
+  </div>
+  <div class="layer aurora">
+    <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="blob b4"></i>
+  </div>
+  <div class="layer hud">
+    <div class="hud-glow"></div>
+    <div class="grid-floor"><div class="grid-plane"></div></div>
+    <div class="scanlines"></div>
+  </div>
+  <div class="noise"></div>
+  <div class="tunnel"></div>
+</div>
+
+<!-- Title bar (custom, frameless window) -->
+<header class="titlebar">
+  <div class="brand pywebview-drag-region">
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+      <defs>
+        <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="var(--a1)"/><stop offset="1" stop-color="var(--a2)"/>
+        </linearGradient>
+      </defs>
+      <circle cx="32" cy="32" r="25" fill="none" stroke="url(#lg)" stroke-width="5" opacity=".45"/>
+      <circle cx="32" cy="32" r="15.5" fill="none" stroke="url(#lg)" stroke-width="5"/>
+      <circle cx="32" cy="32" r="6" fill="var(--fg)"/>
+    </svg>
+    <span class="brand-name">Tunnel Vision</span>
+    <span class="brand-sub">Focus Enhancer</span>
+  </div>
+  <nav class="tabs" role="tablist">
+    <span class="tab-ind"></span>
+    <button class="tab active" data-view="focus" role="tab">Focus</button>
+    <button class="tab" data-view="presets" role="tab">Presets</button>
+    <button class="tab" data-view="settings" role="tab">Settings</button>
+  </nav>
+  <div class="drag-fill pywebview-drag-region"></div>
+  <div class="winctl">
+    <button id="win-min" title="Minimize"><svg viewBox="0 0 12 12"><path d="M2 6h8"/></svg></button>
+    <button id="win-max" title="Maximize"><svg viewBox="0 0 12 12"><rect x="2.5" y="2.5" width="7" height="7" rx="1.2"/></svg></button>
+    <button id="win-close" class="close" title="Close"><svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6"/></svg></button>
+  </div>
+</header>
+
+<main>
+  <!-- ================= FOCUS ================= -->
+  <section id="view-focus" class="view show">
+    <div id="idle" class="bento">
+      <article class="glass card c-preset">
+        <div class="eyebrow">Choose a preset</div>
+        <h1 class="headline">What are we<br><span class="grad">shutting out</span> today?</h1>
+        <div id="preset-tiles" class="tiles"></div>
+      </article>
+
+      <article class="glass card c-preview">
+        <div class="ring-wrap small">
+          <svg class="ring" viewBox="0 0 340 340">
+            <circle class="track" cx="170" cy="170" r="150"/>
+            <circle class="prog" cx="170" cy="170" r="150"/>
+          </svg>
+          <div class="ring-center">
+            <div id="preview-time" class="time">50:00</div>
+            <div class="ring-sub">ready</div>
+          </div>
+        </div>
+        <ul id="preview-stats" class="stats"></ul>
+      </article>
+
+      <article class="glass card c-duration">
+        <div class="row-between">
+          <div class="eyebrow">Duration</div>
+          <div class="quick">
+            <span>Quick test</span>
+            <button class="pill sm" data-secs="10">10s</button>
+            <button class="pill sm" data-secs="15">15s</button>
+            <button class="pill sm" data-secs="30">30s</button>
+          </div>
+        </div>
+        <div class="seg" id="dur-seg">
+          <button data-secs="1500">25 min</button>
+          <button data-secs="3000">50 min</button>
+          <button data-secs="5400">90 min</button>
+          <button data-secs="7200">2 hr</button>
+          <button data-custom="1">Custom</button>
+          <span class="seg-ind"></span>
+        </div>
+        <div id="custom-row" class="custom-row">
+          <input id="custom-min" type="text" inputmode="decimal" placeholder="45" spellcheck="false">
+          <span>minutes &middot; decimals allowed, e.g. 0.5</span>
+        </div>
+      </article>
+
+      <div class="c-start">
+        <button id="start" class="cta"><span class="cta-shine"></span><span id="start-label">Start focus session</span></button>
+        <div class="start-foot">
+          <span class="lock-note"><svg viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7" rx="1.6"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>Locked session. No stop button until the timer ends, even after a restart.</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="active" class="active-view">
+      <div class="ring-wrap big">
+        <div class="orbit"><span></span></div>
+        <svg class="ring" viewBox="0 0 340 340">
+          <circle class="track" cx="170" cy="170" r="150"/>
+          <circle id="active-prog" class="prog" cx="170" cy="170" r="150"/>
+        </svg>
+        <div class="ring-center">
+          <div id="active-time" class="time">00:00</div>
+          <div class="ring-sub">remaining</div>
+        </div>
+      </div>
+      <div class="eyebrow center">Focus session</div>
+      <div id="active-name" class="active-name"></div>
+      <div id="active-until" class="active-until"></div>
+      <div id="active-chips" class="chips center"></div>
+    </div>
+  </section>
+
+  <!-- ================= PRESETS ================= -->
+  <section id="view-presets" class="view">
+    <aside class="glass side">
+      <div class="eyebrow">Presets</div>
+      <div id="preset-list" class="plist"></div>
+      <button id="new-preset" class="btn soft"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg>New preset</button>
+      <button id="del-preset" class="btn ghost danger"><svg viewBox="0 0 16 16"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.7 8.5h5.6l.7-8.5"/></svg>Delete</button>
+    </aside>
+
+    <div class="glass editor">
+      <div id="lock-banner" class="lock-banner"><svg viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7" rx="1.6"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>Presets are locked while a focus session is running.</div>
+      <div class="form">
+        <label class="field">
+          <span class="eyebrow">Name</span>
+          <input id="f-name" type="text" spellcheck="false">
+        </label>
+
+        <div class="field">
+          <div class="field-head"><span class="eyebrow">Websites to block</span><span id="n-sites" class="count"></span></div>
+          <p class="hint">One per line, e.g. reddit.com. The www. version is blocked too.</p>
+          <textarea id="f-sites" rows="6" spellcheck="false"></textarea>
+        </div>
+
+        <div class="field">
+          <div class="field-head"><span class="eyebrow">Programs to block</span><span id="n-apps" class="count"></span></div>
+          <p class="hint">A process name (Discord.exe), or a full path with * wildcards (C:\Apps\*\tool.exe) to block one copy of a program but not another.</p>
+          <textarea id="f-apps" rows="4" spellcheck="false"></textarea>
+          <button id="pick" class="btn ghost sm"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.2"/><path d="M10.2 10.2 13.5 13.5"/></svg>Pick from running programs</button>
+        </div>
+
+        <div class="field">
+          <div class="field-head"><span class="eyebrow">Chrome profiles</span><span id="n-prof" class="count"></span></div>
+          <p class="hint"><b class="tag-blocked">Blocked</b> profiles are closed whenever they open during a session. <b class="tag-open">Available</b> profiles keep working. Click a profile to switch it.</p>
+          <div id="profiles" class="profiles"></div>
+        </div>
+
+        <div class="field">
+          <div class="field-head"><span class="eyebrow">Window titles to close</span><span id="n-titles" class="count"></span></div>
+          <p class="hint">Any window whose title contains this text is closed. One per line.</p>
+          <textarea id="f-titles" rows="2" spellcheck="false"></textarea>
+        </div>
+      </div>
+      <div class="editor-foot">
+        <span id="dirty" class="dirty"></span>
+        <button id="save" class="btn primary">Save preset</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SETTINGS ================= -->
+  <section id="view-settings" class="view">
+    <div class="glass settings">
+      <div class="settings-scroll">
+        <h2 class="set-title">Appearance</h2>
+
+        <div class="set-block">
+          <div class="set-head">
+            <div><div class="set-label">Theme</div><p class="hint">Picking a theme also loads its signature colors. You can change them below.</p></div>
+          </div>
+          <div id="themes" class="theme-cards">
+            <button class="theme-card" data-theme="space">
+              <span class="th-prev th-space"><i></i><i></i><i></i></span>
+              <span class="th-name">Deep Space</span><span class="th-desc">Starfield, nebula glow, glass cards</span>
+            </button>
+            <button class="theme-card" data-theme="aurora">
+              <span class="th-prev th-aurora"><i></i><i></i><i></i></span>
+              <span class="th-name">Aurora Glass</span><span class="th-desc">Frosted panels over drifting light</span>
+            </button>
+            <button class="theme-card" data-theme="hud">
+              <span class="th-prev th-hud"><i></i><i></i><i></i></span>
+              <span class="th-name">Neon HUD</span><span class="th-desc">Sci-fi grid, neon lines, mono type</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="set-block">
+          <div class="set-head">
+            <div><div class="set-label">Color scheme</div><p class="hint">Colors the buttons, timer ring, highlights and background.</p></div>
+            <button id="c-reset" class="btn ghost sm">Reset to theme colors</button>
+          </div>
+          <div id="palettes" class="palettes"></div>
+          <div class="custom-colors">
+            <label class="cpick"><input id="c-a1" type="color"><span><b>Primary</b><code id="c-a1-hex"></code></span></label>
+            <label class="cpick"><input id="c-a2" type="color"><span><b>Secondary</b><code id="c-a2-hex"></code></span></label>
+            <button id="c-swap" class="btn ghost sm" title="Swap primary and secondary"><svg viewBox="0 0 16 16"><path d="M3 5h9l-2.5-2.5M13 11H4l2.5 2.5"/></svg>Swap</button>
+          </div>
+        </div>
+
+        <div class="set-row">
+          <div><div class="set-label">Background motion</div><p class="hint">Animated stars, light and grid. Turn off for a still background.</p></div>
+          <label class="toggle"><input id="motion" type="checkbox"><span class="track-t"><span class="knob"></span></span></label>
+        </div>
+
+        <h2 class="set-title">General</h2>
+        <div class="set-row">
+          <div><div class="set-label">Start with Windows</div><p class="hint">Opens Tunnel Vision minimized when you sign in. Running sessions resume either way.</p></div>
+          <label class="toggle"><input id="startup" type="checkbox"><span class="track-t"><span class="knob"></span></span></label>
+        </div>
+
+        <h2 class="set-title">About</h2>
+        <div class="set-row">
+          <div><div class="set-label">Privacy</div><p class="hint">Tunnel Vision makes no network connections. Everything stays on this PC.</p></div>
+        </div>
+        <p class="set-foot hint">Version <span id="app-version">1.0.0</span></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Modal -->
+<div id="modal" class="modal" aria-hidden="true">
+  <div class="glass dialog">
+    <div id="m-step" class="m-step"></div>
+    <h2 id="m-title"></h2>
+    <div id="m-body"></div>
+    <div class="dialog-actions">
+      <button id="m-cancel" class="btn ghost">Cancel</button>
+      <button id="m-ok" class="btn primary">OK</button>
+    </div>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
