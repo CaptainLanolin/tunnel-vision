@@ -20,3 +20,7 @@ Get-FileHash .\TunnelVision-Setup.exe -Algorithm SHA256
 ## What it changes on your PC
 
 During a session it adds lines between `# TUNNELVISION BEGIN` and `# TUNNELVISION END` to the hosts file, closes the programs and Chrome profiles in your preset, and uses two scheduled tasks (`TunnelVisionResume` to resume after a restart, `TunnelVisionStartup` for "Start with Windows"). All of it is undone when a session ends or on uninstall. It makes no network connections.
+
+## Code signing policy
+
+Releases are currently unsigned; an application to the SignPath Foundation for free open-source code signing is pending. Team roles (author, reviewer, approver: CaptainLanolin), the release process and the privacy statement are in the [code signing policy](https://captainlanolin.github.io/tunnel-vision/code-signing-policy.html) and [privacy statement](https://captainlanolin.github.io/tunnel-vision/privacy.html).
