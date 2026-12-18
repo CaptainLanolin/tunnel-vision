@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tunnel Vision: locked focus sessions for Windows</title>
+<meta name="description" content="Free, open-source focus app for Windows 10 and 11. Block websites, programs and Chrome profiles until the timer ends. No stop button, no network connections.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tunnel Vision: locked focus sessions for Windows">
+<meta property="og:description" content="Block websites, programs and Chrome profiles until the timer ends. Free and open source.">
+<meta property="og:url" content="https://captainlanolin.github.io/tunnel-vision/">
+<meta property="og:image" content="https://captainlanolin.github.io/tunnel-vision/assets/idle-space.png">
+<meta property="og:image:width" content="1100">
+<meta property="og:image:height" content="760">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/icon-64.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="nebula n1" aria-hidden="true"></div><div class="nebula n2" aria-hidden="true"></div>
+
+<header class="wrap top">
+  <a class="brand" href="./"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c084fc"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs><circle cx="32" cy="32" r="25" fill="none" stroke="url(#lg)" stroke-width="5" opacity=".45"/><circle cx="32" cy="32" r="15.5" fill="none" stroke="url(#lg)" stroke-width="5"/><circle cx="32" cy="32" r="6" fill="#f6f3ff"/></svg>Tunnel Vision</a>
+  <nav class="links" aria-label="Sections">
+    <a href="#features">Features</a><a href="#screenshots">Screenshots</a><a href="#how">How it works</a><a href="#install">Install</a><a href="#faq">FAQ</a><a href="https://github.com/CaptainLanolin/tunnel-vision">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div>
+      <div class="eyebrow">Focus app for Windows</div>
+      <h1>Shut out <span class="grad">distractions</span> until the timer ends.</h1>
+      <p class="lead">Pick a preset, pick a duration, and the websites, programs and Chrome profiles in it stay blocked. There is no stop button.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/CaptainLanolin/tunnel-vision/releases/latest/download/TunnelVision-Setup.exe"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download for Windows</a>
+        <a class="btn ghost" href="https://github.com/CaptainLanolin/tunnel-vision">View source</a>
+      </div>
+      <p class="meta">Version 1.0.0 · Windows 10 and 11 · Free and open source (MIT)</p>
+    </div>
+    <img class="shot" src="assets/idle-space.png" width="1100" height="760" alt="Tunnel Vision's Focus tab: presets, a 50-minute timer and a start button">
+  </section>
+
+  <section class="wrap" id="features">
+    <h2>What it blocks, and how it keeps you honest</h2>
+    <p class="sub">Everything is chosen per preset, so a work session and a weekend session can block different things.</p>
+    <div class="grid"><div class="glass card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.3 3 14.7 0 18M12 3c-3 3.3-3 14.7 0 18"/></svg></div><h3>Websites</h3><p>Blocked through the Windows hosts file, including the www. version and IPv6. Works in every browser.</p></div><div class="glass card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M3 9h18"/></svg></div><h3>Programs</h3><p>Closed whenever they start. Match by name, or by full path with * wildcards to block one copy and keep another.</p></div><div class="glass card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5h8.5M8.9 13.8 4.8 6.7M15.1 13.8 10.9 21"/></svg></div><h3>Chrome profiles</h3><p>Block your personal profile and keep your work profile. Blocked profiles close as soon as they open.</p></div><div class="glass card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.4"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></div><h3>Locked sessions</h3><p>No stop button. Closing the window or restarting the PC does not end a session.</p></div><div class="glass card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></div><h3>Presets</h3><p>Save block lists for deep work, social media, shopping, or whatever pulls you away.</p></div><div class="glass card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 2-2 0-1.5-1.5-1.8-1.5-3 0-1 .8-1.5 2-1.5H17a4 4 0 0 0 4-4C21 6.4 17 3 12 3Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></div><h3>Themes and colors</h3><p>Deep Space, Aurora Glass or Neon HUD, with ten color schemes or your own two colors.</p></div><div class="glass card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg></div><h3>Test sessions</h3><p>Try a preset with a 10, 15 or 30-second session before you commit to an hour.</p></div><div class="glass card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 12.5 9 17.5 20 6.5"/><path d="M4 7l3 3"/></svg></div><h3>Escalating confirmations</h3><p>Long sessions ask twice, very long ones three times, with a short delay so a double click can't skip ahead.</p></div></div>
+  </section>
+
+  <section class="wrap" id="screenshots">
+    <h2>Screenshots</h2>
+    <p class="sub">Three themes, any colors you like.</p>
+    <div class="gallery">
+      <div class="tabs" role="tablist" aria-label="Screenshots"><button role="tab" aria-selected="true" aria-controls="g-idle-space" id="t-idle-space" data-k="idle-space">Deep Space</button><button role="tab" aria-selected="false" aria-controls="g-idle-aurora" id="t-idle-aurora" data-k="idle-aurora">Aurora Glass</button><button role="tab" aria-selected="false" aria-controls="g-idle-hud" id="t-idle-hud" data-k="idle-hud">Neon HUD</button><button role="tab" aria-selected="false" aria-controls="g-active" id="t-active" data-k="active">Session running</button><button role="tab" aria-selected="false" aria-controls="g-presets" id="t-presets" data-k="presets">Presets</button><button role="tab" aria-selected="false" aria-controls="g-profiles" id="t-profiles" data-k="profiles">Chrome profiles</button><button role="tab" aria-selected="false" aria-controls="g-settings" id="t-settings" data-k="settings">Settings</button><button role="tab" aria-selected="false" aria-controls="g-confirm" id="t-confirm" data-k="confirm">Confirmations</button></div>
+      <figure id="g-idle-space" role="tabpanel" aria-labelledby="t-idle-space" class="on"><img class="shot" src="assets/idle-space.png" width="1100" height="760" loading="eager" alt="Focus tab in the Deep Space theme"><figcaption>Focus tab in the Deep Space theme</figcaption></figure><figure id="g-idle-aurora" role="tabpanel" aria-labelledby="t-idle-aurora" class=""><img class="shot" src="assets/idle-aurora.png" width="1100" height="760" loading="lazy" alt="Focus tab in the Aurora Glass theme"><figcaption>Focus tab in the Aurora Glass theme</figcaption></figure><figure id="g-idle-hud" role="tabpanel" aria-labelledby="t-idle-hud" class=""><img class="shot" src="assets/idle-hud.png" width="1100" height="760" loading="lazy" alt="Focus tab in the Neon HUD theme"><figcaption>Focus tab in the Neon HUD theme</figcaption></figure><figure id="g-active" role="tabpanel" aria-labelledby="t-active" class=""><img class="shot" src="assets/active.png" width="1100" height="760" loading="lazy" alt="A session in progress: time left, and what is blocked"><figcaption>A session in progress: time left, and what is blocked</figcaption></figure><figure id="g-presets" role="tabpanel" aria-labelledby="t-presets" class=""><img class="shot" src="assets/presets.png" width="1100" height="760" loading="lazy" alt="The preset editor: websites, programs, Chrome profiles and window titles"><figcaption>The preset editor: websites, programs, Chrome profiles and window titles</figcaption></figure><figure id="g-profiles" role="tabpanel" aria-labelledby="t-profiles" class=""><img class="shot" src="assets/profiles.png" width="1100" height="760" loading="lazy" alt="Pick which Chrome profiles are blocked and which stay available"><figcaption>Pick which Chrome profiles are blocked and which stay available</figcaption></figure><figure id="g-settings" role="tabpanel" aria-labelledby="t-settings" class=""><img class="shot" src="assets/settings.png" width="1100" height="760" loading="lazy" alt="Themes, color schemes and Start with Windows"><figcaption>Themes, color schemes and Start with Windows</figcaption></figure><figure id="g-confirm" role="tabpanel" aria-labelledby="t-confirm" class=""><img class="shot" src="assets/confirm.png" width="1100" height="760" loading="lazy" alt="A 2-hour session asks three times before it locks in"><figcaption>A 2-hour session asks three times before it locks in</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap" id="how">
+    <h2>How it works</h2>
+    <p class="sub">Nothing hidden. These are the only changes Tunnel Vision makes to your PC, and only for what is in your preset.</p>
+    <div class="how">
+      <div class="glass card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.3 3 14.7 0 18M12 3c-3 3.3-3 14.7 0 18"/></svg></div><h3>Hosts file</h3><p>Blocked sites are pointed at your own PC in <code>C:\Windows\System32\drivers\etc\hosts</code>, between <code># TUNNELVISION BEGIN</code> and <code># TUNNELVISION END</code>. Nothing else in the file is touched, and the lines are removed when the session ends.</p></div>
+      <div class="glass card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M3 9h18"/></svg></div><h3>Closing programs</h3><p>A small background process checks every 1.5 seconds and closes the programs, Chrome profiles and window titles in your preset. When the session ends it cleans up and exits.</p></div>
+      <div class="glass card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg></div><h3>Scheduled tasks</h3><p><code>TunnelVisionResume</code> picks the session back up if you restart mid-session, and is deleted when it ends. <code>TunnelVisionStartup</code> opens the app at sign-in if "Start with Windows" is on. Uninstalling removes both.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="install">
+    <h2>Install</h2>
+    <ol class="steps">
+      <li class="glass"><a href="https://github.com/CaptainLanolin/tunnel-vision/releases/latest/download/TunnelVision-Setup.exe">Download TunnelVision-Setup.exe</a> from the latest release.</li>
+      <li class="glass">Run it. If Windows shows <b>"Windows protected your PC"</b>, click <b>More info</b>, then <b>Run anyway</b>.</li>
+      <li class="glass">Approve the administrator prompt, read the page that lists what the app changes, and finish setup.</li>
+    </ol>
+    <div class="glass note">
+      <b>Why the SmartScreen warning?</b> Windows warns about new programs that are not code-signed and have few downloads yet. Tunnel Vision is not signed yet: an application for free open-source code signing is pending (see the <a href="code-signing-policy.html">code signing policy</a>). The warning does not mean anything was detected. To check your download, compare its hash with <a href="https://github.com/CaptainLanolin/tunnel-vision/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a>:
+      <pre><code>Get-FileHash .\TunnelVision-Setup.exe -Algorithm SHA256</code></pre>
+    </div>
+  </section>
+
+  <section class="wrap" id="faq">
+    <h2>Questions</h2>
+    <details class="glass"><summary>Is it safe?</summary><p>The full source is on <a href="https://github.com/CaptainLanolin/tunnel-vision">GitHub</a>, and every release is built from it by GitHub Actions, with SHA-256 checksums published next to the download. It makes no network connections and collects no data. It needs administrator rights only because the hosts file is protected by Windows.</p></details>
+    <details class="glass"><summary>What does it change on my PC?</summary><p>During a session: the hosts-file lines for the sites you block, closing the programs and Chrome profiles you chose, and two scheduled tasks. All of it is undone when the session ends or when you uninstall. Your presets are kept in <code>C:\ProgramData\TunnelVision</code>.</p></details>
+    <details class="glass"><summary>Can I stop a session early?</summary><p>No. That is the point: it is a commitment device. It is not security software, though, so an administrator can always end it. If you are truly stuck, open PowerShell as administrator and run:</p>
+<pre><code>Stop-Process -Name TunnelVision -Force
+Remove-Item C:\ProgramData\TunnelVision\state.json
+schtasks /Delete /TN TunnelVisionResume /F
+&amp; "C:\Program Files\Tunnel Vision\TunnelVision.exe" --uninstall-cleanup</code></pre></details>
+    <details class="glass"><summary>How do I uninstall?</summary><p>Settings &gt; Apps &gt; Installed apps &gt; Tunnel Vision &gt; Uninstall. Uninstalling waits until no session is running. It removes the hosts lines and both scheduled tasks, then asks whether to delete your presets (the default keeps them).</p></details>
+    <details class="glass"><summary>Is there a Mac version?</summary><p>No. Tunnel Vision is for Windows 10 and 11 only.</p></details>
+    <details class="glass"><summary>A blocked site still loads. Why?</summary><p>Browsers using secure DNS (DNS-over-HTTPS) or a VPN can bypass the hosts file. Turn off "Use secure DNS" in your browser's settings.</p></details>
+  </section>
+
+  <section class="wrap">
+    <div class="two">
+      <div class="glass card"><h3>Privacy</h3><p>Tunnel Vision makes no network connections. Everything stays on your PC. <a href="privacy.html">Privacy statement</a></p></div>
+      <div class="glass card"><h3>Code signing policy</h3><p>Releases are currently unsigned while an application to SignPath Foundation is pending. <a href="code-signing-policy.html">Code signing policy</a></p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Tunnel Vision · <a href="https://github.com/CaptainLanolin/tunnel-vision/blob/main/LICENSE">MIT License</a> · © 2026 CaptainLanolin</span>
+    <span><a href="https://github.com/CaptainLanolin/tunnel-vision">GitHub</a> · <a href="privacy.html">Privacy</a> · <a href="code-signing-policy.html">Code signing policy</a></span>
+  </div>
+</footer>
+
+<script>
+// Starfield for the website: drifts slowly, and stays still when the visitor prefers reduced motion.
+(() => {
+  const cv = document.getElementById("stars");
+  if (!cv) return;
+  const ctx = cv.getContext("2d");
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let stars = [], w = 0, h = 0, raf = 0;
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    w = cv.clientWidth; h = cv.clientHeight;
+    cv.width = w * dpr; cv.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    stars = Array.from({ length: Math.round((w * h) / 3200) }, () => ({ x: Math.random() * w, y: Math.random() * h, z: Math.random() * 0.8 + 0.2, t: Math.random() * 6.28 }));
+    draw(0);
+  }
+  function draw(speed) {
+    ctx.clearRect(0, 0, w, h);
+    for (const s of stars) {
+      s.x -= s.z * 0.12 * speed;
+      s.t += 0.02 * speed;
+      if (s.x < 0) { s.x = w; s.y = Math.random() * h; }
+      ctx.fillStyle = `rgba(235,225,255,${0.35 + 0.45 * s.z + Math.sin(s.t) * 0.15})`;
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.z * 1.3, 0, 6.283); ctx.fill();
+    }
+  }
+  function frame() { draw(1); raf = requestAnimationFrame(frame); }
+  function start() { cancelAnimationFrame(raf); if (!still.matches) frame(); else draw(0); }
+  window.addEventListener("resize", resize);
+  still.addEventListener("change", start);
+  resize(); start();
+})();
+
+// Screenshot gallery tabs
+(() => {
+  const tabs = [...document.querySelectorAll('.gallery [role="tab"]')];
+  const show = (t) => {
+    tabs.forEach((b) => b.setAttribute("aria-selected", String(b === t)));
+    document.querySelectorAll(".gallery figure").forEach((f) => f.classList.toggle("on", f.id === "g-" + t.dataset.k));
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => show(t));
+    t.addEventListener("keydown", (e) => {
+      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); show(n); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
