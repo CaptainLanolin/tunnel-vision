@@ -1,0 +1,17 @@
+What Tunnel Vision changes on this PC
+
+Tunnel Vision is a commitment device. During a focus session it does three things, and only for the websites, programs and Chrome profiles you choose:
+
+1. It edits the Windows hosts file (C:\Windows\System32\drivers\etc\hosts) to block the websites in your preset. Its lines sit between "# TUNNELVISION BEGIN" and "# TUNNELVISION END" and nothing else in the file is touched.
+
+2. It closes the programs and Chrome profiles in your preset whenever they open, and closes windows whose titles match your rules.
+
+3. It creates two scheduled tasks for your user account:
+   - TunnelVisionResume: restarts the blocking after a restart if a session is still running.
+   - TunnelVisionStartup: opens Tunnel Vision minimized when you sign in ("Start with Windows", which you can turn off in Settings).
+
+Everything is undone when a session ends: the hosts lines are removed and the resume task is deleted. Uninstalling removes the hosts lines and both scheduled tasks. Uninstalling is refused while a focus session is running.
+
+Tunnel Vision needs administrator rights to edit the hosts file, so Windows asks for permission (UAC) each time you open it.
+
+Tunnel Vision makes no network connections and collects no data. Your settings stay in C:\ProgramData\TunnelVision.
