@@ -1,6 +1,6 @@
 # Code signing policy
 
-**Status: pending approval.** Releases are currently unsigned. An application for free code signing has been submitted to, or is being prepared for, the SignPath Foundation. Once approved, Windows releases will carry this attribution:
+**Status: pending approval.** Releases are currently unsigned. An application for free code signing to the SignPath Foundation is pending. Once approved, Windows releases will carry this attribution:
 
 > Free code signing provided by [SignPath.io](https://signpath.io), certificate by [SignPath Foundation](https://signpath.org).
 

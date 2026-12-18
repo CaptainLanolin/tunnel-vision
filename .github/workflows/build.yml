@@ -41,6 +41,9 @@ jobs:
       - name: Build exe
         run: python -m PyInstaller TunnelVision.spec --noconfirm --clean
 
+      - name: Third-party notices
+        run: python tools/third_party_notices.py
+
       - name: Install Inno Setup
         run: choco install innosetup --no-progress -y
 

@@ -16,4 +16,5 @@ if ($LASTEXITCODE) { throw "unit tests failed" }
 
 & $py -m PyInstaller TunnelVision.spec --noconfirm --clean
 if ($LASTEXITCODE) { throw "PyInstaller failed" }
+& $py tools\third_party_notices.py
 Write-Host "Built dist\TunnelVision\TunnelVision.exe"
