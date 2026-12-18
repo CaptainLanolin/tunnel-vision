@@ -560,7 +560,7 @@ function mockApi() {
   }
   return {
     async bootstrap() {
-      return { config: clone(cfg), session, demo: true, version: "1.0.0", profiles: [
+      return { config: clone(cfg), session, demo: true, version: "1.0.1", profiles: [
         { dir: "Default", name: "Work" }, { dir: "Profile 1", name: "Personal" }, { dir: "Profile 2", name: "Side Projects" }, { dir: "Profile 3", name: "Testing" }] };
     },
     async session() { if (session && Date.now() / 1000 >= session.end_ts) session = null; return session; },

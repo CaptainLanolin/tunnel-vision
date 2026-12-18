@@ -190,7 +190,7 @@ class FrozenPathTests(unittest.TestCase):
         self.assertEqual(fl.resource_dir(), Path(fl.__file__).resolve().parent)
 
     def test_version(self):
-        self.assertEqual(fl.__version__, "1.0.0")
+        self.assertEqual(fl.__version__, "1.0.1")
 
 
 class LogTests(unittest.TestCase):

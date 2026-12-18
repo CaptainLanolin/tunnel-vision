@@ -1,7 +1,7 @@
 ; Inno Setup 6 script for Tunnel Vision.
 ; Build: ISCC.exe installer\installer.iss   (optionally /DAppVersion=1.2.3)
 #ifndef AppVersion
-  #define AppVersion "1.0.0"
+  #define AppVersion "1.0.1"
 #endif
 #define AppName "Tunnel Vision"
 #define AppPublisher "CaptainLanolin"

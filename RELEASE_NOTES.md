@@ -1,5 +1,10 @@
 Locked focus sessions for Windows 10 and 11: block websites, programs and Chrome profiles until the timer ends.
 
+## What's new in 1.0.1
+
+- The installer now includes `THIRD_PARTY_NOTICES.txt`, the license notices for Python, pywebview, the Microsoft Edge WebView2 SDK and the other bundled components. Version 1.0.0 shipped without it.
+- No changes to how the app works.
+
 ## Features
 
 - Block websites (hosts file, including `www.` and IPv6), programs (by name or by path with `*` wildcards), Chrome profiles, and windows by title.

@@ -17,6 +17,7 @@ $exe = Join-Path $dir "TunnelVision.exe"
 "installed exe exists: $(Test-Path $exe)"
 $unins = Join-Path $dir "unins000.exe"
 "uninstaller exists: $(Test-Path $unins)"
+"third-party notices installed: $(Test-Path (Join-Path $dir "THIRD_PARTY_NOTICES.txt")); LICENSE installed: $(Test-Path (Join-Path $dir "LICENSE.txt"))"
 
 if ($T2Script) {
   & $T2Script -Exe $exe -Out (Join-Path $root "installed-t2.png")

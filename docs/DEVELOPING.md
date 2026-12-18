@@ -67,7 +67,7 @@ After building:
 ```powershell
 powershell -ExecutionPolicy Bypass -File tests\exe_t1_enforcer.ps1 -Exe dist\TunnelVision\TunnelVision.exe
 powershell -ExecutionPolicy Bypass -File tests\exe_t2_gui_demo.ps1 -Exe dist\TunnelVision\TunnelVision.exe -Out $env:TEMP\t2.png -SecondLaunch
-powershell -ExecutionPolicy Bypass -File tests\installer_tests.ps1 -Setup dist\TunnelVision-Setup-1.0.0.exe
+powershell -ExecutionPolicy Bypass -File tests\installer_tests.ps1 -Setup dist\TunnelVision-Setup-1.0.1.exe
 ```
 
 ## Build

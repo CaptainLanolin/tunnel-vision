@@ -1,5 +1,5 @@
 """Core logic for Tunnel Vision - Focus Enhancer: config, hosts file, app killing, Chrome profile windows, session state."""
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 import copy
 import ctypes
